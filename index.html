@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Chemistry workshop</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chemistry reference, lab calculators and virtual lab. Works offline.">
+<!--HEAD--><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/apple.png"><!--/HEAD--><meta name="theme-color" content="#4a1046"><meta name="apple-mobile-web-app-title" content="Chemistry">
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(lib/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(lib/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(lib/barlow-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(lib/barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(lib/barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(lib/barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:600;font-display:swap;src:url(lib/barlow-semi-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:600;font-display:swap;src:url(lib/barlow-semi-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:700;font-display:swap;src:url(lib/barlow-semi-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:700;font-display:swap;src:url(lib/barlow-semi-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+</style>
+<style>
+:root{--hh:108px;color-scheme:light dark;--bg:light-dark(#fff,#160b17);--ink:light-dark(#241026,#f4eaf4);--mut:light-dark(#645068,#c0abc3);--line:light-dark(#ddd0de,#432a45);--soft:light-dark(#f7f0f7,#221324);--deep:#4a1046;--deep2:#35093a;--y:#f5d327;--link:light-dark(#0b5fae,#7cc0ff);--ref:light-dark(#dcecfb,#123a5c);--refi:light-dark(#0a4378,#c5e2ff);--est:light-dark(#fbeeb0,#544600);--esti:light-dark(#4d3f00,#ffeb9a);--txt:light-dark(#ebe3ec,#3a283c);--bad:light-dark(#fde4e0,#561a14);--badi:light-dark(#8c1d10,#ffc9c0);--ok:light-dark(#dcf2e2,#143f26);--oki:light-dark(#0f5a2c,#b5efc8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:calc(var(--hh) + 14px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:34px}h3{font-size:22px;margin-bottom:8px}p{margin:0 0 12px;max-width:68ch}
+a{color:var(--link)}.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px;font-weight:500}button:hover{border-color:var(--ink)}
+button.go{background:var(--y);color:#241026;border-color:var(--y);font-weight:600}button[aria-pressed=true],button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+input:not([type=range]),select{min-height:48px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 12px;font-size:17px;width:100%}input[type=range]{width:100%;height:36px;accent-color:light-dark(#4a1046,#f5d327)}
+:focus-visible{outline:3px solid light-dark(#0b5fae,#f5d327);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mut{color:var(--mut)}.sm{font-size:15px}[hidden]{display:none!important}.scroll{overflow-x:auto}
+.src{display:inline-block;font-size:13px;line-height:1.35;padding:2px 8px;border-radius:5px;text-decoration:none;font-weight:500;background:var(--ref);color:var(--refi)}a.src:hover{text-decoration:underline}.src.e{background:var(--est);color:var(--esti)}.src.t,.src.n{background:var(--txt);color:var(--ink)}
+.vals{width:100%;border-collapse:collapse}.vals td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}.vals td:first-child{color:var(--mut);width:31%;padding-right:10px}.vals small{display:block;color:var(--mut);font-size:14px}
+.box{background:var(--soft);border-radius:12px;padding:18px}.haz{background:var(--bad);color:var(--badi);border-radius:10px;padding:14px 16px}.haz ul{margin:6px 0;padding-left:20px}.good{background:var(--ok);color:var(--oki);border-radius:10px;padding:12px 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:6}header .wrap{display:flex;align-items:center;gap:18px;min-height:60px;max-width:1400px}header h1{font-size:22px;white-space:nowrap}
+#gwrap{flex:1;max-width:420px;position:relative}#g{min-height:44px;background:#fff;color:#241026;border:0}#ghits{position:absolute;inset:48px 0 auto;min-width:min(560px,92vw);background:var(--bg);color:var(--ink);border-radius:10px;box-shadow:0 14px 40px #0007;max-height:70vh;overflow:auto}#ghits:empty{display:none}#ghits button{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;background:none;color:var(--ink);align-items:baseline}#ghits button:hover,#ghits button:focus{background:var(--soft)}#ghits i{font-style:normal;font-size:13px;color:var(--mut)}#ghits small{display:block;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+nav{display:flex;gap:2px}nav a,#more{color:#fff;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:500;min-height:44px;background:none;border:0;white-space:nowrap}nav a[aria-current],#more.on{background:var(--y);color:#241026;font-weight:600}#more{display:none}
+@media(min-width:881px){header .wrap{flex-wrap:wrap;gap:0 20px;padding-block:8px 6px}nav{order:3;flex:1 0 100%;margin-left:-13px}#gwrap{max-width:560px}}
+@media(max-width:880px){:root{--hh:58px}nav{position:fixed;inset:auto 0 0;background:var(--deep2);padding:6px 6px max(6px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(30,minmax(0,1fr))}nav a,#more{grid-column:span 6;text-align:center;padding:10px 1px;font-size:15px}#more{display:block}nav a.x{display:none}nav.open a.x{display:block;order:-1;grid-column:span 10;background:#ffffff14}#gwrap{max-width:none}#ghits{position:fixed;inset:56px 8px auto;min-width:0}body{padding-bottom:70px}}
+@media(max-width:560px){header .wrap{min-height:56px;gap:10px}header h1{font-size:0}header h1::before{content:"Chem";font-size:20px}}
+</style>
+<header><div class="wrap"><h1>Chemistry workshop</h1><div id="gwrap"><input id="g" type="search" autocomplete="off" placeholder="Search everything" aria-label="Search everything"><div id="ghits"></div></div><nav aria-label="Sections"><a href="#compounds">Look up</a><a href="#workshop">Elements</a><a href="#tools">Tools</a><a href="#spectra">Spectra</a><a class="x" href="#organic">Reactions</a><a class="x" href="#safety">Safety</a><a class="x" href="#tables">Tables</a><a class="x" href="#lab">Lab</a><a class="x" href="#tutor">Tutor</a><a class="x" href="#learn">Learn</a><button id="more" aria-expanded="false">More</button></nav></div></header>
+<style>
+.find{background:var(--deep);color:#fff;padding:14px 0 26px}.find h2{margin-bottom:12px}.find input{background:#fff;color:#241026;border-color:#fff;max-width:620px}.find .row{margin-top:10px}.find button{background:transparent;color:#fff;border-color:#a77fa5}@media(max-width:760px){#quick{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}#quick button{flex:none}.bar .pick{order:-1;flex:1 0 100%}.bar button{padding:6px 12px}}.find button:hover{border-color:#fff}
+#hits{position:relative;max-width:620px}#hits ul{position:absolute;z-index:4;inset:4px 0 auto;margin:0;padding:4px;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px #0005;max-height:340px;overflow:auto}#hits button{background:none;color:var(--ink);border:0;width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px}#hits button:hover,#hits button:focus{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;padding-block:26px}.v3{background:var(--deep2);border-radius:14px;color:#fff;position:relative;align-self:start;position:sticky;top:calc(var(--hh) + 14px)}.v3 canvas{display:block;width:100%;height:min(400px,52vh);touch-action:pan-y;cursor:grab}.v3 p{padding:0 16px 14px;margin:0;font-size:15px;color:#e6d3e6}
+.big{font-size:26px;font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600}.sec{margin-top:26px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:16px}.v3{position:static}.v3 canvas{height:270px}}
+</style>
+<main>
+<section id="v-compounds" hidden><div class="find"><div class="wrap"><h2>Look up a compound</h2><input id="q" type="search" autocomplete="off" placeholder="Name or formula, such as baking soda or CaCO3" aria-label="Search compounds"><div id="hits"></div><div class="row" id="quick"></div></div></div><div class="wrap"><div class="two"><div class="v3"><div class="row" id="vsw" style="padding:10px 14px 0"><button data-v="3">3D</button><button data-v="2">2D</button></div><svg id="sm" hidden aria-label="Structure drawing"></svg><canvas id="mol" aria-label="Turning 3D model of the compound"></canvas><p id="molcap"></p></div><div id="card"></div></div></div></section>
+<style>
+.pt{display:grid;grid-template-columns:repeat(18,minmax(46px,1fr));gap:3px;min-width:880px;padding:4px}.pt button{min-height:52px;padding:3px 4px;border:0;border-radius:5px;text-align:left;line-height:1.05;color:#1b0d1c;font-size:13px;overflow:hidden}.pt b{display:block;font-size:19px;font-family:"Barlow Semi Condensed",Barlow,sans-serif}.pt i{font:600 13px 'Barlow Semi Condensed',Barlow,sans-serif;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}@media(max-width:1100px){.pt i{display:none}}.pt button:hover{outline:2px solid var(--ink)}.pt button[aria-pressed=true]{outline:4px solid var(--y);background:#241026!important;color:#fff}.pt .lbl{font-size:14px;color:var(--mut);align-self:center;text-align:center}
+.ca{background:#f49b8c}.ce{background:#f6bd7c}.ct{background:#e6cf93}.cp{background:#a9cfc3}.co{background:#b9dc9b}.cn{background:#8fd0ee}.ch{background:#c3b1f0}.cg{background:#eab0d4}.cl{background:#d9c2a8}.cc{background:#c9a3a3}.cu{background:#cfcbd0}
+.bar{position:sticky;top:var(--hh);z-index:3;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}.pick{font-weight:600;font-size:19px}
+.ew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px;padding-block:24px}
+.key{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;margin:10px 0}.key span{padding:2px 9px;border-radius:5px;color:#1b0d1c}
+.ions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}.ion{border-radius:50%;width:64px;height:64px;display:grid;place-items:center;font-weight:600;color:#1b0d1c}.ion.p{background:#f6bd7c}.ion.m{background:#8fd0ee}
+.list{list-style:none;padding:0;margin:8px 0}.list li{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+</style>
+<section id="v-workshop" hidden><div class="wrap" style="padding-top:22px"><h2>All 118 elements</h2><p class="mut" style="margin-top:8px">Look at one element, or combine two to four to see whether and how they bond.</p></div>
+<div class="bar"><div class="wrap row"><button id="mLook" aria-pressed="false">Look</button><button id="mMix" aria-pressed="true">Combine</button><span class="pick" id="picked"></span><button id="clr">Clear</button><button id="jump">See details</button></div></div>
+<div class="wrap"><div class="row" style="margin-top:12px"><input id="eq" type="search" autocomplete="off" placeholder="Find an element, then press Enter" aria-label="Find an element" style="max-width:330px"><span class="mut sm">On a phone, swipe the table sideways.</span></div><div class="key" id="key"></div></div>
+<div class="scroll wrap"><div class="pt" id="pt"></div></div><div class="wrap"><div class="ew" id="ework"></div></div></section>
+<style>
+#log{display:flex;flex-direction:column;gap:14px;padding-block:18px;max-width:820px;margin:auto}.me{align-self:flex-end;background:var(--deep);color:#fff;border-radius:14px 14px 3px 14px;padding:10px 16px;max-width:85%;overflow-wrap:anywhere}.bot{background:var(--soft);border-radius:14px 14px 14px 3px;padding:14px 18px;overflow-wrap:anywhere}.bot ul{padding-left:20px;margin:0 0 12px}.bot p:last-child{margin:0}.sug{border-top:1px solid var(--line);padding:10px 0}.sug button{min-height:44px;margin-top:6px}
+.ask{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0}.ask form{display:flex;gap:8px;max-width:820px;margin:auto}@media(max-width:880px){.ask{bottom:58px}}
+</style>
+<section id="v-tutor" hidden><div class="wrap" style="padding-top:22px;max-width:900px"><h2>Ask the tutor</h2><p class="mut" style="margin-top:8px">Say what you want a material to do. You get real compounds, the reason they work, and the chemistry behind it.</p><div class="row"><button id="tLive" aria-pressed="false">Live tutor (Claude)</button><button id="tBuilt" aria-pressed="true">Built-in tutor</button><span class="sm mut" id="tstat"></span><button id="tclr" style="margin-left:auto">Clear chat</button></div><div id="log" aria-live="polite"></div><div class="row" id="chips" style="padding-bottom:14px;max-width:820px;margin:auto"></div></div><div class="ask"><div class="wrap"><form id="tf"><input id="ti" autocomplete="off" placeholder="Something that absorbs water" aria-label="Your question"><button class="go" id="tsend">Ask</button></form></div></div></section>
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;padding-block:22px}.stage{background:var(--deep2);color:#fff;border-radius:14px;align-self:start;position:sticky;top:calc(var(--hh) + 14px);padding:14px}.stage canvas,.stage svg{width:100%;height:300px;display:block}.stage .cap{font-size:16px;text-align:center;min-height:50px}@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr);gap:18px}.stage{position:static}.stage canvas,.stage svg{height:220px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.chips button{padding:4px 12px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}.out{border-top:3px solid var(--y);padding-top:14px;margin-top:14px}.eqn{font-size:21px;font-weight:600;overflow-wrap:anywhere;margin-bottom:10px}
+.strip{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:10px 0 4px}.strip i{flex:1}.note li{padding:9px 0;border-top:1px solid var(--line)}.note{list-style:none;padding:0;margin:0}label{font-weight:500;display:block}
+.cnt{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;margin-bottom:12px}.cnt div{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:8px;padding:4px 6px 4px 12px}.cnt button{width:44px;padding:0;font-size:20px}
+</style>
+<section id="v-lab" hidden><div class="wrap" style="padding-top:22px"><h2>Virtual lab</h2><p class="mut" style="margin-top:8px">Build a compound, then test it. Each result says where it comes from. This is a simulation, not a set of instructions for real lab work.</p>
+<h3 style="margin-top:20px">Build it</h3><div class="tabs" id="btabs"></div><div id="build"></div></div>
+<div class="wrap bench"><div class="stage"><canvas id="benchc"></canvas><div class="cap" id="cap" aria-live="polite"></div></div><div><h3 id="ltitle"></h3><div class="tabs" id="ttabs"></div><div id="test"></div></div></div>
+<div class="wrap" style="padding-bottom:30px"><div class="row"><h3 style="margin:0">Notebook</h3><button id="nclr">Clear notebook</button></div><ul class="note" id="note"></ul></div></section>
+<style>
+.path{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;padding-block:22px}.path ol{list-style:none;padding:0;margin:0 0 14px}.path li button{width:100%;text-align:left;border:0;border-radius:8px;display:flex;justify-content:space-between;gap:8px}.path h4{margin:14px 0 4px;font-size:16px;color:var(--mut)}#all{display:none;margin-top:12px}@media(max-width:860px){#all{display:block}.path{grid-template-columns:minmax(0,1fr)}.path .side{order:2}}
+.key1{background:var(--y);color:#241026;border-radius:10px;padding:14px 18px;font-size:20px;font-weight:600;margin:14px 0 18px;line-height:1.35}.prog{height:10px;background:var(--txt);border-radius:9px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:light-dark(#4a1046,#f5d327)}.qz{border-top:1px solid var(--line);padding:16px 0}.qz button{display:block;width:100%;text-align:left;margin-top:8px}.qz button.r{background:var(--ok);color:var(--oki);border-color:var(--oki)}.qz button.w{background:var(--bad);color:var(--badi);border-color:var(--badi)}
+.big2{font-size:24px;font-weight:600;font-family:"Barlow Semi Condensed",Barlow,sans-serif}footer{background:var(--soft);padding:26px 0;margin-top:20px}footer summary{font-weight:600;cursor:pointer;min-height:44px;font-size:19px}footer li{margin-bottom:7px;max-width:80ch}
+</style>
+<section id="v-learn" hidden><div class="wrap" style="padding-top:22px"><h2>Learn chemistry</h2><div id="lprog" style="max-width:520px;margin-top:10px"></div><button id="all">All lessons and experiments</button><div class="path"><div class="side" id="lside"></div><article id="lmain"></article></div></div></section>
+<style>
+.v3 svg#sm{display:block;width:100%;height:min(380px,48vh)}#vsw button{background:none;color:#fff;border-color:#a77fa5;min-height:44px}#vsw button[aria-pressed=true]{background:var(--y);color:#241026;border-color:var(--y)}
+.split{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;padding-block:18px 30px}.split .side button{display:block;width:100%;text-align:left;border:0}.split h4{margin:14px 0 2px;color:var(--mut);font-size:15px}.split .side select{display:none}@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:14px}.split .side button,.split .side h4{display:none}.split .side select{display:block}}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:14px;align-items:end}.g2 label{font-size:15px}.ans{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:14px}.ans .big{margin:0 0 6px;overflow-wrap:anywhere}
+table.t{width:100%;border-collapse:collapse;font-size:16px}.t th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;font-weight:600;white-space:nowrap}.t th button{border:0;background:none;padding:0;min-height:32px;font-weight:600}.t td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}.t td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.rx{border-top:1px solid var(--line)}.rx summary{padding:12px 0;cursor:pointer;min-height:44px}.rx summary b{font-size:19px}.rx summary span{display:block;color:var(--mut)}.rx dl{margin:0 0 14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 14px}.rx dt{color:var(--mut)}.rx dd{margin:0;max-width:68ch}@media(max-width:560px){.rx dl{grid-template-columns:minmax(0,1fr);gap:0}.rx dd{margin-bottom:8px}}
+.pics{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.pics svg{width:66px;height:66px;display:block;margin:auto}.pics figure{margin:0;width:96px;text-align:center;font-size:14px;line-height:1.25}.emg{background:var(--bad);color:var(--badi);padding:12px 0}.emg p{margin:0}
+.axis{height:20px;position:relative;background:var(--txt);border-radius:5px;margin:5px 0}.axis i{position:absolute;top:0;bottom:0;background:light-dark(#4a1046,#c99fd0);border-radius:4px;min-width:5px}.axis u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#ff5a2b}.chart{width:100%;display:block;margin:12px 0}.chart text{font-size:14px;fill:var(--mut)}
+.cau{font-style:normal;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--bad);color:var(--badi);white-space:nowrap}.caub{background:var(--bad);color:var(--badi);padding:10px 14px;border-radius:8px;margin:10px 0}.t .src{white-space:nowrap}.pics{flex:none}.pics svg{flex:none}
+</style>
+<section id="v-tools" hidden><div class="wrap" style="padding-top:22px"><h2>Lab calculators</h2><div class="split"><div class="side" id="toolnav"></div><div id="tool"></div></div></div></section>
+<section id="v-spectra" hidden><div class="wrap" style="padding-top:22px;padding-bottom:30px"><div><h2>Spectroscopy</h2><div class="sub" id="spnav"></div><div id="sp"></div></div></div></section>
+<section id="v-organic" hidden><div class="wrap" style="padding-top:22px;padding-bottom:30px"><h2>Reactions and organic reference</h2><div class="sub" id="ornav"></div><div id="or"></div></div></section>
+<section id="v-safety" hidden><div class="emg"><div class="wrap"><p><b>Emergency in the US:</b> call 911. Poison Control: 1-800-222-1222. The safety data sheet (SDS) and your lab’s own plan come before anything here.</p></div></div><div class="wrap" style="padding-top:18px;padding-bottom:30px"><h2>Lab safety</h2><div class="sub" id="sfnav"></div><div id="sf"></div></div></section>
+<section id="v-tables" hidden><div class="wrap" style="padding-top:22px;padding-bottom:30px"><h2>Reference tables</h2><div class="split"><div class="side" id="tbnav"></div><div id="tb"></div></div></div></section>
+</main>
+<footer><div class="wrap"><details id="srcs"><summary>Sources, checks and gaps</summary>
+<div class="row" style="margin:6px 0 14px"><span class="src">Reference</span> from a named source <span class="src e">Estimate</span> calculated or predicted <span class="src t">Textbook</span> general chemistry, not matched to a database</div>
+<p>All data is <b>saved inside this app</b> (December 2026). Nothing is looked up live, and the app works without a connection. The live Claude tutor runs only in the claude.ai version, so this one uses the built-in tutor. Compound pages link to live PubChem, NIST and CAS records.</p>
+<h3>Where values come from</h3><ul>
+<li><b>Compounds:</b> CRC Handbook, NIST Chemistry WebBook, NIST-JANAF, CAS Common Chemistry, Wikidata, Yaws, Poling and Landolt-Börnstein, read from the open-source "chemicals" data package (version 1.5.2). Names, SMILES and InChIKeys are PubChem identifiers from the same package.</li>
+<li><b>Hazards:</b> the official European Union list (CLP Regulation Annex VI, up to July 2026, © European Union, CC BY 4.0). For nine compounds, PubChem's summary of company reports to the European Chemicals Agency.</li>
+<li><b>Exposure and fire:</b> Ontario limits, IARC, US National Toxicology Program, NFPA 497 and IEC 60079-20-1.</li>
+<li><b>Acidity:</b> the IUPAC dissociation constant dataset, OpenStax, and LibreTexts from the CRC Handbook. <b>Solubility:</b> AqSolDB and Wikipedia's solubility table.</li>
+<li><b>Elements and isotopes:</b> CRC Handbook, NIST, IUPAC, NUBASE 2020 and Shannon radii, through the "mendeleev" package, with PubChem as a cross-check. <b>Constants:</b> CODATA 2022.</li>
+<li><b>Ksp:</b> OpenStax. <b>Electrode potentials and indicators:</b> Wikipedia. <b>Spectra:</b> university and textbook tables, named beside each row or table.</li>
+<li><b>Safety steps:</b> NIH, OSHA and university safety offices, named beside each section.</li></ul>
+<h3>What was checked</h3><ul>
+<li>Compounds were joined by CAS number, and CAS check digits were verified. Where sources differ, the page says so.</li>
+<li>Each vapor pressure equation whose range includes the normal boiling point had to reproduce it. 2,095 passed, and 130 failed and were removed. The rest could not be tested this way.</li>
+<li>Ksp values were compared with CRC Gibbs energies. 38 of 47 agree within a factor of 10, and the others are flagged in the table.</li>
+<li>Metal electrode potentials were compared the same way. 20 of 21 agree within 0.05 V.</li>
+<li>The solubility rules matched 35 of 35 measured salts. Element melting points matched PubChem for 96 of 101.</li><li>Isotope half-lives: 24 well-known isotopes compared with commonly quoted values. 23 agree within 2%. Iodine-129 differs by 3% because this source uses the newer NUBASE 2020 figure.</li>
+<li>Reactions: 390 of the 1,151 entries were written against the matching definition in the Royal Society of Chemistry reaction ontology (RXNO, CC BY 4.0). 152 written equations were machine-checked for balance of atoms and charge.</li><li>Calculators were tested against worked examples with known answers.</li></ul>
+<h3>What could not be verified</h3><ul>
+<li>Anything marked Textbook: named reactions, functional group behavior, key ideas, uses, and general handling advice.</li>
+<li>Most compounds have only some fields. Missing ones say "no reliable data".</li>
+<li>Wikipedia, Yaws and Open Notebook values are secondary sources.</li>
+<li>¹³C ranges come from three university tables that do not fully agree. No numeric range was found for separate CH, CH₂ and CH₃ carbons. Full IR, NMR and mass spectra of single compounds are not included.</li>
+<li>Element values for heat of fusion, heat of vaporization and thermal conductivity come from a package that does not name its source.</li>
+<li>A missing hazard entry never means a substance is safe.</li></ul>
+<p>Explosives, chemical weapons, illicit drugs and nuclear weapons materials are left out on purpose. Reactions closely tied to them are described as ideas only and carry a caution. Seven are named without their chemistry.</p></details></div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/content.js"></script>
+<script src="js/ref.js"></script>
+<script src="js/org.js"></script><script src="js/rx.js"></script>
+<script src="js/app.js"></script>
+<!--SW--><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><!--/SW-->
+</body></html>
