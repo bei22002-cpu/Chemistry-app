@@ -2,7 +2,7 @@
  "name": "Chemistry workshop",
  "short_name": "Chemistry",
  "description": "Chemistry reference, lab calculators and virtual lab. Works offline.",
- "id": "./",
+ "id": "/Chemistry-app/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
