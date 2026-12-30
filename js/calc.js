@@ -1,3 +1,4 @@
+// Copyright (c) 2026 John Beimfohr. All rights reserved.
 /* ---------- calculators: pure functions, no page code ---------- */
 const K0={R:8.31446261815324,F:96485.33212,NA:6.02214076e23,h:6.62607015e-34,c:299792458,kB:1.380649e-23,me:0.000548579909065};
 /* exact mass and isotope pattern. ISO: symbol -> [[mass, fraction]] */

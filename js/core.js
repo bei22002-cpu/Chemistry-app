@@ -1,3 +1,4 @@
+// Copyright (c) 2026 John Beimfohr. All rights reserved.
 /* ---------- chemistry engine: pure functions, no page code ---------- */
 const ES={};EL.forEach((e,i)=>{ES[e[0]]={z:i+1,s:e[0],n:e[1],w:e[2],g:e[3],p:e[4],c:e[5],en:e[6],mp:e[7],bp:e[8],d:e[9],cf:e[10],ox:e[11],h:e[12],t:e[13],rad:e[14],fl:e[15]||{},hz:e[16]}});
 const SUB='₀₁₂₃₄₅₆₇₈₉';
